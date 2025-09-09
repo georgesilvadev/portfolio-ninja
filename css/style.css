@@ -1,0 +1,1457 @@
+/* ========================================
+   RESET E CONFIGURAÇÕES BASE
+======================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   VARIÁVEIS CSS (DESIGN TOKENS)
+======================================== */
+:root {
+    /* Cores Primárias */
+    --primary-color: #fbbf24;
+    --secondary-color: #f59e0b;
+    --accent-color: #eab308;
+    
+    /* Cores de Texto */
+    --text-primary: #000000;
+    --text-secondary: #4b5563;
+    --text-light: #ffffff;
+    --text-muted: #d1d5db;
+    
+    /* Cores de Background */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-dark: #000000;
+    --bg-darker: #111111;
+    
+    /* Bordas */
+    --border-color: #e5e7eb;
+    --border-dark: #333333;
+    
+    /* Sombras */
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-large: 0 20px 25px rgba(0, 0, 0, 0.15);
+    --shadow-yellow: 0 10px 30px rgba(251, 191, 36, 0.3);
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-dark: linear-gradient(135deg, #000000, #333333);
+    --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    
+    /* Transições */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Espaçamentos */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Tipografia */
+    --font-family-primary: 'Inter', sans-serif;
+    --font-family-mono: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 50px;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GLOBAIS
+======================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ========================================
+   HEADER E NAVEGAÇÃO
+======================================== */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--bg-dark);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary-color);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    transition: none;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.navbar {
+    padding: var(--spacing-sm) 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ========================================
+   CALL TO ACTION BUTTONS
+======================================== */
+
+.section-cta {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    /* background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05)); */
+    border-radius: var(--radius-lg);
+    /* border: 1px solid rgba(251, 191, 36, 0.2); */
+    /* position: relative; */
+    /* overflow: hidden; */
+}
+
+.section-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    /* background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), transparent);
+    transition: left 0.6s ease; */
+}
+
+.section-cta:hover::before {
+    left: 100%;
+}
+
+.cta-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+/* Botão CTA específico */
+.cta-contact {
+    position: relative;
+    z-index: 2;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-light);
+}
+
+.cta-contact:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-yellow);
+}
+
+/* Variações de botões CTA */
+.btn.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn.btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    border-color: var(--primary-color);
+}
+
+/* Animação do ícone */
+.cta-contact i {
+    transition: transform var(--transition-normal);
+}
+
+.cta-contact:hover i {
+    transform: translateX(5px);
+}
+
+/* Mostrar textos apropriados por dispositivo */
+.mobile-text { display: none; }
+
+@media (max-width: 768px) {
+    .desktop-text { display: none; }
+    .mobile-text { display: inline; }
+}
+
+/* ========================================
+   RESPONSIVIDADE DOS CTAs
+======================================== */
+
+@media (max-width: 768px) {
+    .section-cta {
+        margin-top: var(--spacing-lg);
+        padding: var(--spacing-md);
+    }
+    
+    .cta-text {
+        font-size: 1rem;
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .cta-contact {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-cta {
+        margin-top: var(--spacing-md);
+        padding: var(--spacing-sm);
+    }
+    
+    .cta-text {
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   EFEITOS ESPECIAIS PARA CTAs
+======================================== */
+
+/* Pulso sutil para chamar atenção */
+@keyframes ctaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.section-cta:nth-child(odd) .cta-contact {
+    animation: ctaPulse 3s ease-in-out infinite;
+}
+
+/* Gradiente animado no hover */
+.cta-contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    z-index: -1;
+}
+
+.cta-contact:hover::before {
+    transform: translateX(100%);
+}
+
+/* ========================================
+   ANIMAÇÕES DOS CTAs
+======================================== */
+
+/* .section-cta {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+} */
+
+.section-cta.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cta-contact.clicked {
+    transform: scale(0.95);
+}
+
+/* Efeito de brilho no texto */
+.cta-text {
+    background: linear-gradient(45deg, var(--text-secondary), var(--primary-color), var(--text-secondary));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: textShine 3s ease-in-out infinite;
+}
+
+@keyframes textShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ========================================
+   CORREÇÃO DO OUTLINE DE FOCO
+======================================== */
+
+/* Remover outline padrão do browser */
+.nav-link:focus,
+.btn:focus,
+.filter-btn:focus {
+    outline: none;
+}
+
+/* Adicionar outline customizado mais sutil */
+.nav-link:focus-visible,
+.btn:focus-visible,
+.filter-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Ou se quiser remover completamente (não recomendado para acessibilidade) */
+.nav-link:focus,
+.btn:focus,
+.filter-btn:focus,
+.portfolio-link:focus,
+.social-links a:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Alternativa: Outline mais discreto */
+.nav-link:focus,
+.btn:focus {
+    outline: 1px solid rgba(251, 191, 36, 0.5);
+    outline-offset: 2px;
+}
+
+/* Para botões específicos do menu */
+.nav-link:focus {
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: 4px;
+    outline: none;
+}
+
+/* ========================================
+   LOGO ESTILO CÓDIGO
+======================================== */
+.logo h2 {
+    font-family: var(--font-family-mono);
+    font-weight: 600;
+    font-size: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    transition: var(--transition-normal);
+    cursor: pointer;
+}
+
+.logo .bracket {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.9rem;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.3),
+        0 0 10px rgba(251, 191, 36, 0.4);
+    transition: var(--transition-normal);
+}
+
+.logo .name {
+    color: var(--text-light);
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    transition: var(--transition-normal);
+}
+
+.logo .extension {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.5),
+        0 0 8px rgba(251, 191, 36, 0.3);
+    transition: var(--transition-normal);
+}
+
+/* Hover Effects */
+.logo h2:hover {
+    transform: scale(1.05);
+}
+
+.logo h2:hover .bracket {
+    color: var(--secondary-color);
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(251, 191, 36, 0.6);
+    transform: scale(1.1);
+}
+
+.logo h2:hover .name {
+    color: var(--primary-color);
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.logo h2:hover .extension {
+    color: var(--accent-color);
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.5),
+        0 0 12px rgba(251, 191, 36, 0.5);
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   NAVEGAÇÃO
+======================================== */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: var(--transition-normal);
+    position: relative;
+    padding: var(--spacing-xs) 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.5),
+        0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   HAMBURGER MENU
+======================================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: var(--spacing-xs);
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-light);
+    margin: 3px 0;
+    transition: var(--transition-normal);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    border-radius: 2px;
+}
+
+.hamburger:hover span {
+    background: var(--primary-color);
+    box-shadow: 0 0 5px rgba(251, 191, 36, 0.5);
+}
+
+/* ========================================
+   SEÇÃO HERO
+======================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px; /* Compensar header fixo */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-light);
+}
+
+.highlight {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-primary);
+    opacity: 0.3;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   HERO IMAGE
+======================================== */
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 600px;
+}
+
+.floating-card {
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-large);
+    transform: rotate(5deg);
+    transition: transform var(--transition-normal);
+    position: relative;
+    border: 3px solid var(--primary-color);
+}
+
+.floating-card:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.floating-card::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    background: var(--gradient-primary);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.2;
+    filter: blur(10px);
+}
+
+.profile-img {
+    width: 300px;
+    height: 400px;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: filter var(--transition-normal);
+}
+
+/* ========================================
+   SCROLL INDICATOR
+======================================== */
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    cursor: pointer;
+}
+
+.scroll-arrow {
+    width: 2px;
+    height: 30px;
+    background: var(--primary-color);
+    position: relative;
+}
+
+.scroll-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -3px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    transform: rotate(45deg);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+.btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left var(--transition-slow);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--bg-dark);
+    box-shadow: var(--shadow-yellow);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(251, 191, 36, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-yellow);
+}
+
+/* ========================================
+   SEÇÕES GERAIS
+======================================== */
+section {
+    padding: 5rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    transition: var(--transition-smooth);
+}
+
+/* ========================================
+   SEÇÃO SOBRE MIM
+======================================== */
+.about {
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+    position: relative;
+}
+
+.about-text h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+.about-text p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.7;
+    transition: var(--transition-smooth);
+}
+
+/* ========================================
+   SKILLS GRID - VERSÃO PREMIUM
+======================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--text-light);
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+    transition: all var(--transition-normal);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    min-height: 90px;
+}
+
+/* Efeito hover aprimorado */
+.skill-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-yellow);
+    border-color: var(--primary-color);
+}
+
+/* Efeito de brilho no hover */
+.skill-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.skill-item:hover::before {
+    left: 100%;
+}
+
+/* Ícone com fundo circular */
+.skill-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-normal);
+}
+
+.skill-item:hover i {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    transform: scale(1.1);
+}
+
+.skill-item span {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   STATS
+======================================== */
+.about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.stat-item {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--bg-dark);
+    border-radius: 15px;
+    box-shadow: var(--shadow-medium);
+    transition: transform var(--transition-normal);
+    border: 2px solid var(--primary-color);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-yellow);
+}
+
+.stat-item h4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-item p {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ========================================
+   SEÇÃO SERVIÇOS
+======================================== */
+.services {
+    background: var(--bg-dark);
+}
+
+.services .section-title {
+    color: var(--text-light);
+}
+
+.services .section-subtitle {
+    color: var(--text-muted);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Conectores visuais */
+.services-grid::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, var(--primary-color), transparent);
+    transform: translate(-50%, -50%);
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.services-grid::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+    transform: translateY(-50%);
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.service-card {
+    background: var(--text-light);
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-light);
+    text-align: center;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    z-index: 1;
+    height: 100%;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), transparent);
+    transition: left var(--transition-slow);
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-yellow);
+    border-color: var(--primary-color);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow-yellow);
+}
+
+.service-icon i {
+    font-size: 2rem;
+    color: var(--bg-dark);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+    color: var(--text-primary);
+    flex-shrink: 0;
+}
+
+.service-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Animação de entrada escalonada */
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ========================================
+   SEÇÃO PORTFÓLIO
+======================================== */
+.portfolio {
+    background: var(--bg-secondary);
+}
+
+.portfolio-filter {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.75rem var(--spacing-md);
+    border: 2px solid var(--border-color);
+    background: var(--text-light);
+    color: var(--text-secondary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    font-weight: 500;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--bg-dark);
+    color: var(--primary-color);
+    border-color: var(--bg-dark);
+    box-shadow: var(--shadow-medium);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.portfolio-item {
+    background: var(--text-light);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition-normal);
+    border: 2px solid transparent;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-yellow);
+    border-color: var(--primary-color);
+}
+
+.portfolio-image {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+    filter: grayscale(100%);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(251, 191, 36, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.1);
+    filter: grayscale(0%);
+}
+
+.portfolio-info {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.portfolio-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--primary-color);
+}
+
+.portfolio-info p {
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.9;
+}
+
+.portfolio-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+.portfolio-link {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    text-decoration: none;
+    transition: var(--transition-normal);
+    font-weight: bold;
+}
+
+.portfolio-link:hover {
+    background: var(--text-light);
+    transform: scale(1.1);
+}
+
+/* ========================================
+   SEÇÃO CONTATO
+======================================== */
+.contact {
+    background: var(--bg-dark);
+}
+
+.contact .section-title {
+    color: var(--text-light);
+}
+
+.contact .section-subtitle {
+    color: var(--text-muted);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--text-light);
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition-normal);
+    border-left: 4px solid var(--primary-color);
+}
+
+.contact-item:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-yellow);
+}
+
+.contact-item i {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.contact-item h4 {
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.contact-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-normal);
+}
+
+.contact-link:hover {
+    color: var(--primary-color);
+}
+
+/* ========================================
+   FORMULÁRIO DE CONTATO
+======================================== */
+.contact-form {
+    background: var(--text-light);
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-medium);
+    border: 2px solid var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: border-color var(--transition-normal);
+    font-family: inherit;
+    background: var(--bg-secondary);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+.footer {
+    background: var(--bg-darker);
+    color: var(--text-light);
+    padding: var(--spacing-lg) 0;
+    border-top: 2px solid var(--primary-color);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    text-decoration: none;
+    transition: var(--transition-normal);
+    font-weight: bold;
+}
+
+.social-links a:hover {
+    background: var(--text-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-yellow);
+}
+
+/* ========================================
+   SISTEMA DE VISIBILIDADE NO HEADER
+======================================== */
+.section-title,
+.section-subtitle,
+.about-text h3,
+.about-text p,
+.skill-item {
+    transition: var(--transition-smooth);
+}
+
+.text-in-header {
+    color: var(--primary-color) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.text-in-header::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -10px;
+    right: -10px;
+    bottom: -5px;
+    background: linear-gradient(45deg, transparent, rgba(251, 191, 36, 0.1), transparent);
+    border-radius: var(--radius-sm);
+    z-index: -1;
+    opacity: 0;
+    animation: highlightPulse 2s ease-in-out infinite;
+}
+
+@keyframes highlightPulse {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+.skill-item.text-in-header {
+    background: var(--bg-dark) !important;
+    color: var(--primary-color) !important;
+    border-left-color: var(--primary-color) !important;
+    box-shadow: var(--shadow-yellow) !important;
+    transform: translateY(-2px) scale(1.02);
+    border: 2px solid var(--primary-color);
+}
+
+.skill-item.text-in-header i {
+    color: var(--primary-color) !important;
+}
+
+.skill-item.text-in-header span {
+    color: var(--text-light) !important;
+}
+
+/* ========================================
+   ANIMAÇÕES E EFEITOS
+======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ========================================
+   SCROLLBAR CUSTOMIZADA
+======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* ========================================
+   SELEÇÃO DE TEXTO
+======================================== */
+::selection {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+::-moz-selection {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}

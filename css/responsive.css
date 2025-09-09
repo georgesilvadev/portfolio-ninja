@@ -1,0 +1,722 @@
+/* ========================================
+   RESPONSIVIDADE - BREAKPOINTS
+======================================== */
+
+/* ========================================
+   DESKTOP GRANDE (1200px+)
+======================================== */
+@media (min-width: 1200px) {
+    .services-grid {
+        gap: 3rem;
+        max-width: 1000px;
+    }
+    
+    .services-grid .service-card {
+        min-height: 300px;
+        padding: 3rem;
+    }
+    
+    .hero-container {
+        gap: 5rem;
+    }
+}
+
+/* ========================================
+   TABLET LANDSCAPE (1024px)
+======================================== */
+@media (max-width: 1024px) {
+    /* Hero Section */
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 4vw, 3rem);
+    }
+
+    .hero-image {
+        order: -1;
+        height: 400px;
+    }
+
+    .profile-img {
+        width: 280px;
+        height: 350px;
+    }
+
+    /* About Section */
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .about-stats {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 1rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        max-width: 400px;
+        padding: 0.5rem;
+    }
+    
+    .skill-item {
+        padding: 1.25rem;
+        min-height: 80px;
+    }
+    
+    .skill-item i {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+
+    /* Contact Section */
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    /* Services */
+    .services-grid {
+        max-width: 700px;
+        gap: 2rem;
+    }
+}
+
+/* ========================================
+   TABLET PORTRAIT (768px)
+======================================== */
+@media (max-width: 768px) {
+    /* Header & Navigation */
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--bg-dark);
+        width: 100%;
+        text-align: center;
+        transition: left var(--transition-normal);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        padding: var(--spacing-lg) 0;
+        border-top: 2px solid var(--primary-color);
+        backdrop-filter: blur(15px);
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu .nav-link {
+        color: var(--text-light);
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        display: block;
+        width: 100%;
+    }
+
+    .nav-menu .nav-link:hover {
+        color: var(--primary-color);
+        background: rgba(251, 191, 36, 0.1);
+        text-shadow:
+            1px 1px 2px rgba(0, 0, 0, 0.5),
+            0 0 8px rgba(251, 191, 36, 0.4);
+    }
+
+    .nav-menu .nav-link::after {
+        display: none;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+        display: flex;
+        z-index: 1001;
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        background: var(--primary-color);
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        background: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+        padding-top: 100px;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .profile-img {
+        width: 250px;
+        height: 300px;
+    }
+
+    .floating-card {
+        padding: var(--spacing-md);
+    }
+
+    /* Sections */
+    section {
+        padding: 4rem 0;
+    }
+
+    .section-title {
+        font-size: clamp(1.75rem, 4vw, 2rem);
+    }
+
+    /* Services */
+    .services-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, auto);
+        gap: var(--spacing-lg);
+        max-width: 400px;
+    }
+    
+    .services-grid::before,
+    .services-grid::after {
+        display: none; /* Remover conectores no mobile */
+    }
+    
+    .services-grid .service-card {
+        min-height: 250px;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .portfolio-filter {
+        justify-content: center;
+        gap: var(--spacing-xs);
+    }
+
+    .filter-btn {
+        padding: 0.5rem var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+
+    .portfolio-image {
+        height: 220px;
+    }
+
+    /* About */
+    .about-stats {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        max-width: 400px;
+        padding: 0.5rem;
+    }
+    
+    .skill-item {
+        padding: 1.25rem;
+        min-height: 80px;
+    }
+    
+    .skill-item i {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+
+    /* Contact */
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+
+    .contact-item i {
+        margin-bottom: 0;
+    }
+
+    .contact-form {
+        padding: var(--spacing-lg);
+    }
+
+    /* Footer */
+    .footer-content {
+        text-align: center;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* ========================================
+   MOBILE PEQUENO (480px)
+======================================== */
+@media (max-width: 480px) {
+    /* Container */
+    .container {
+        padding: 0 15px;
+    }
+
+    /* Header */
+    .nav-container {
+        padding: 0 15px;
+    }
+
+    .logo h2 {
+        font-size: 1.3rem;
+        gap: 0.05rem;
+    }
+
+    .logo .bracket {
+        font-size: 1.5rem;
+    }
+
+    /* Hero */
+    .hero-title {
+        font-size: clamp(1.75rem, 6vw, 2rem);
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .profile-img {
+        width: 200px;
+        height: 250px;
+    }
+
+    .floating-card {
+        padding: var(--spacing-sm);
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.875rem var(--spacing-md);
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Sections */
+    section {
+        padding: 3rem 0;
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 5vw, 1.75rem);
+    }
+
+    .section-title::after {
+        width: 40px;
+        height: 3px;
+    }
+
+    /* Services */
+    .services-grid .service-card {
+        min-height: 220px;
+        padding: var(--spacing-lg);
+    }
+
+    .service-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .service-icon i {
+        font-size: 1.5rem;
+    }
+
+    /* About */
+    .stat-item {
+        padding: var(--spacing-md);
+    }
+
+    .stat-item h4 {
+        font-size: 2rem;
+    }
+
+    /* Portfolio */
+    .portfolio-image {
+        height: 200px;
+    }
+
+    .portfolio-links {
+        gap: 0.75rem;
+    }
+
+    .portfolio-link {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Contact */
+    .contact-form {
+        padding: var(--spacing-lg);
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.875rem;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .social-links a {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   MOBILE EXTRA PEQUENO (360px)
+======================================== */
+@media (max-width: 360px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .nav-container {
+        padding: 0 10px;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .profile-img {
+        width: 180px;
+        height: 220px;
+    }
+
+    .services-grid .service-card {
+        padding: var(--spacing-sm);
+    }
+
+    .contact-form {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* ========================================
+   PREFERÊNCIAS DO SISTEMA
+======================================== */
+
+/* Dark Mode Enhancement */
+@media (prefers-color-scheme: dark) {
+    .header {
+        background: rgba(0, 0, 0, 0.98);
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #ffcc00;
+        --secondary-color: #ff9900;
+        --text-primary: #000000;
+        --text-light: #ffffff;
+        --bg-dark: #000000;
+    }
+
+    .btn-primary {
+        border: 2px solid var(--bg-dark);
+    }
+
+    .service-card,
+    .portfolio-item,
+    .contact-item {
+        border: 2px solid var(--primary-color);
+    }
+
+    .nav-link::after {
+        height: 3px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .scroll-indicator {
+        animation: none;
+    }
+
+    .floating-card:hover {
+        transform: rotate(5deg);
+    }
+
+    .btn::before {
+        display: none;
+    }
+}
+
+/* ========================================
+   ORIENTAÇÃO LANDSCAPE EM MOBILE
+======================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+        align-items: center;
+    }
+
+    .hero-image {
+        height: 300px;
+        order: 2;
+    }
+
+    .hero-content {
+        order: 1;
+        text-align: left;
+    }
+
+    .profile-img {
+        width: 200px;
+        height: 250px;
+    }
+
+    section {
+        padding: 2rem 0;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+======================================== */
+@media print {
+    .header,
+    .hero-buttons,
+    .contact-form,
+    .social-links,
+    .portfolio-filter,
+    .scroll-indicator {
+        display: none !important;
+    }
+
+    .hero {
+        background: white !important;
+        color: black !important;
+        min-height: auto;
+        padding: 1rem 0;
+    }
+
+    .hero-title,
+    .section-title,
+    .service-card h3,
+    .portfolio-info h4 {
+        color: black !important;
+    }
+
+    .service-card,
+    .portfolio-item,
+    .contact-item {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 200px;
+        filter: grayscale(100%);
+    }
+
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+
+    .section-title {
+        font-size: 18pt;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 14pt;
+        margin-bottom: 1rem;
+    }
+}
+
+/* ========================================
+   HOVER STATES PARA TOUCH DEVICES
+======================================== */
+@media (hover: none) and (pointer: coarse) {
+    .service-card:hover,
+    .portfolio-item:hover,
+    .btn:hover,
+    .nav-link:hover {
+        transform: none;
+    }
+
+    .service-card:active,
+    .portfolio-item:active {
+        transform: scale(0.98);
+    }
+
+    .btn:active {
+        transform: scale(0.95);
+    }
+
+    .portfolio-overlay {
+        opacity: 1;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(251, 191, 36, 0.6));
+    }
+
+    .portfolio-image img {
+        filter: grayscale(0%);
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE - FOCO VISÍVEL
+======================================== */
+@media (prefers-reduced-motion: no-preference) {
+    .nav-link:focus,
+    .btn:focus,
+    .filter-btn:focus,
+    .portfolio-link:focus,
+    .social-links a:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+    }
+}
+
+/* ========================================
+   OTIMIZAÇÕES PARA TELAS PEQUENAS
+======================================== */
+@media (max-width: 320px) {
+    .logo h2 {
+        font-size: 1.1rem;
+    }
+
+    .hero-title {
+        font-size: 1.3rem;
+    }
+
+    .btn {
+        padding: 0.75rem var(--spacing-sm);
+        font-size: 0.85rem;
+    }
+
+    .service-card {
+        padding: var(--spacing-sm);
+    }
+
+    .stat-item h4 {
+        font-size: 1.75rem;
+    }
+
+    .portfolio-link {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ========================================
+   AJUSTES DE SCROLL PARA HEADER FIXO
+======================================== */
+
+/* Compensação para header fixo */
+section:not(.hero) {
+    scroll-margin-top: 100px; /* Altura do header + margem */
+}
+
+/* Hero section vai até o topo */
+.hero {
+    scroll-margin-top: 0;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) {
+    section:not(.hero) {
+        scroll-margin-top: 80px; /* Header menor no mobile */
+    }
+}
+
+/* ========================================
+   OUTLINE CUSTOMIZADO
+======================================== */
+
+/* Remover outline padrão */
+*:focus {
+    outline: none;
+}
+
+/* Outline customizado para navegação */
+.nav-link:focus-visible {
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3);
+}
+
+/* Outline para botões */
+.btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.4);
+}
+
+/* Manter acessibilidade para usuários de teclado */
+@media (prefers-reduced-motion: no-preference) {
+    .nav-link:focus-visible,
+    .btn:focus-visible {
+        transition: all 0.2s ease;
+    }
+}
